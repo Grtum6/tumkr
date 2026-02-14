@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Senim.NewPage1"
+             Title="Senim Dashboard"
+             BackgroundColor="#F0F0F0">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="AccentBlue">#004080</Color>
+            <Color x:Key="LightGray">#F0F0F0</Color>
+            <Color x:Key="White">#FFFFFF</Color>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <AbsoluteLayout>
+
+        <!-- Main Scrollable Content -->
+        <ScrollView AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All">
+            <VerticalStackLayout Spacing="25" Padding="30" VerticalOptions="Start">
+
+                <!-- Welcome / Rating Card -->
+                <Frame BackgroundColor="{StaticResource AccentBlue}" CornerRadius="20" Padding="20" HasShadow="True">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="Добро пожаловать!" FontSize="20" TextColor="{StaticResource White}" HorizontalOptions="Center" />
+                        <Label Text="Ваш рейтинг доверия" FontSize="16" TextColor="{StaticResource White}" />
+                        <Label Text="100" FontSize="48" FontAttributes="Bold" TextColor="{StaticResource White}" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Navy blue divider -->
+                <BoxView HeightRequest="2" BackgroundColor="{StaticResource AccentBlue}" />
+
+                <!-- Main Buttons -->
+                <VerticalStackLayout Spacing="15">
+
+                    <Frame BackgroundColor="{StaticResource White}" CornerRadius="15" Padding="20" HasShadow="True" BorderColor="{StaticResource AccentBlue}">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Text="Profile" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+                        </Grid>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnProfileTapped" />
+                        </Frame.GestureRecognizers>
+                    </Frame>
+
+                    <Frame BackgroundColor="{StaticResource White}" CornerRadius="15" Padding="20" HasShadow="True" BorderColor="{StaticResource AccentBlue}">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Text="New Deals" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+                        </Grid>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnNewDealsTapped" />
+                        </Frame.GestureRecognizers>
+                    </Frame>
+
+                    <Frame BackgroundColor="{StaticResource White}" CornerRadius="15" Padding="20" HasShadow="True" BorderColor="{StaticResource AccentBlue}">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Text="States of Deals" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+                        </Grid>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnStatesTapped" />
+                        </Frame.GestureRecognizers>
+                    </Frame>
+
+                    <Frame BackgroundColor="{StaticResource White}" CornerRadius="15" Padding="20" HasShadow="True" BorderColor="{StaticResource AccentBlue}">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Text="Looking for Profiles" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+                        </Grid>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSearchProfilesTapped" />
+                        </Frame.GestureRecognizers>
+                    </Frame>
+
+                </VerticalStackLayout>
+
+                <!-- Another divider -->
+                <BoxView HeightRequest="2" BackgroundColor="{StaticResource AccentBlue}" />
+
+                <!-- Active agreements placeholder -->
+                <Frame BackgroundColor="{StaticResource White}" CornerRadius="15" Padding="20" HasShadow="True">
+                    <Label Text="Активные соглашения: пока нет" TextColor="Gray" FontSize="16" />
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Floating + Button (bottom-right) -->
+        <Button Text="+" 
+                FontSize="24" 
+                BackgroundColor="{StaticResource AccentBlue}" 
+                TextColor="{StaticResource White}"
+                CornerRadius="30" 
+                WidthRequest="60" 
+                HeightRequest="60"
+                AbsoluteLayout.LayoutBounds="1,1,AutoSize,AutoSize" 
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                Margin="0,0,20,40" 
+                Clicked="OnAddDealClicked" />
+
+    </AbsoluteLayout>                 
+
+
+
+using Microsoft.Maui.Controls;
+
+namespace Senim;
+
+public partial class NewPage1 : ContentPage
+{
+    public NewPage1()
+    {
+        InitializeComponent();
+    }
+
+    private async void OnProfileTapped(object sender, EventArgs e) => await DisplayAlert("Profile", "Открыть профиль", "OK");
+    private async void OnNewDealsTapped(object sender, EventArgs e) => await DisplayAlert("New Deals", "Создать новое соглашение", "OK");
+    private async void OnStatesTapped(object sender, EventArgs e) => await DisplayAlert("States", "Статусы соглашений", "OK");
+    private async void OnSearchProfilesTapped(object sender, EventArgs e) => await DisplayAlert("Search", "Поиск профилей", "OK");
+    private async void OnAddDealClicked(object sender, EventArgs e) => await DisplayAlert("Add", "Новое соглашение", "OK");
+}
+
+using Microsoft.Maui.Controls;
+
+namespace Senim; // Adjust if your project namespace is different (check Project Properties > Application > Default namespace)
+
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+    }
+
+    private async void OnSignUpClicked(object sender, EventArgs e)
+    {
+        // Basic validation
+        if (string.IsNullOrWhiteSpace(FirstNameEntry.Text) ||
+            string.IsNullOrWhiteSpace(LastNameEntry.Text) ||
+            string.IsNullOrWhiteSpace(PhoneEntry.Text) ||
+            string.IsNullOrWhiteSpace(EmailEntry.Text))
+        {
+            await DisplayAlert("Error", "Please fill in all required fields.", "OK");
+            return;
+        }
+
+        // Simulate saving data (for MVP; later, use a database like SQLite)
+        string fullName = $"{FirstNameEntry.Text} {PatronymicEntry.Text} {LastNameEntry.Text}".Trim();
+        string phone = PhoneEntry.Text;
+        string email = EmailEntry.Text;
+
+        await DisplayAlert("Success", $"Registered: {fullName}\nPhone: {phone}\nEmail: {email}", "OK");
+
+        // Clear fields
+        FirstNameEntry.Text = PatronymicEntry.Text = LastNameEntry.Text = PhoneEntry.Text = EmailEntry.Text = string.Empty;
+
+        // TODO: Navigate to main page later (e.g., await Shell.Current.GoToAsync("//DashboardPage");)
+        await Navigation.PushAsync(new NewPage1());
+    }
+}
+
+
+
+
+
+</ContentPage>
